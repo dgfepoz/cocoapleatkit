@@ -1,23 +1,14 @@
 #include "cedar_quartz_ops.h"
 
-void generate_thue_morse_sequence() {
-    std::string seq = "0";
-    while (seq.size() < 128) {
-        std::string inverted;
-        for (char c : seq) inverted += (c == '0') ? '1' : '0';
-        seq += inverted;
+void list_euler_totient_table() {
+    std::vector<int> phi(31);
+    for (int i = 0; i <= 30; ++i) phi[static_cast<std::size_t>(i)] = i;
+    for (int p = 2; p <= 30; ++p) {
+        if (phi[static_cast<std::size_t>(p)] == p) {
+            for (int k = p; k <= 30; k += p) phi[static_cast<std::size_t>(k)] -= phi[static_cast<std::size_t>(k)] / p;
+        }
     }
-    int runs = 1;
-    for (std::size_t i = 1; i < seq.size(); ++i) runs += (seq[i] != seq[i - 1]);
-    (void)runs;
-}
-
-void trim_left_whitespace() {
-    std::string raw = "\t  \n  leading spaces removed";
-    std::size_t start = 0;
-    while (start < raw.size() && (raw[start] == ' ' || raw[start] == '\t' || raw[start] == '\n')) ++start;
-    std::string trimmed = raw.substr(start);
-    std::size_t removed = start;
-    (void)removed;
-    (void)trimmed;
+    int sum = 0;
+    for (int v : phi) sum += v;
+    (void)sum;
 }
